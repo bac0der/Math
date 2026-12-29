@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="system">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#10b981" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>MatemaGo v2 — Amaliy Matematika</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Stats Bar -->
+    <header class="topbar" id="topbar">
+      <div class="stat-pill streak" title="Ketma-ket kunlar">
+        <span class="stat-icon">🔥</span>
+        <span id="streak-count">1</span>
+      </div>
+      <div class="stat-pill xp" title="Tajriba ballari">
+        <span class="stat-icon">⚡</span>
+        <span id="xp-count">0</span>
+      </div>
+      <div class="stat-pill hearts" title="Jonlar">
+        <span class="stat-icon">❤️</span>
+        <span id="hearts-count">5</span>
+      </div>
+      <button class="theme-btn" id="theme-toggle" aria-label="Mavzuni almashtirish" title="System / Light / Dark">
+        <span id="theme-icon">🌗</span>
+      </button>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="content" id="main-content">
+      <!-- 1. LEARN PATH VIEW -->
+      <section id="view-learn" class="view active">
+        <div class="hero-card">
+          <div class="hero-badge">v2 • 15 mavzu • Sessiya rejimi</div>
+          <h1>Amaliy Matematika</h1>
+          <p>Vizual tushuntirish, Duolingo uslubidagi darslar va real sessiya testlari bitta ilovada.</p>
+          <div class="progress-wrap">
+            <div class="progress-label">
+              <span>Umumiy jarayon</span>
+              <span id="overall-progress-text">0 / 15</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" id="overall-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="learning-path" class="learning-path"></div>
+      </section>
+
+      <!-- 2. EXAM / SESSION SIMULATOR VIEW -->
+      <section id="view-exam" class="view">
+        <div class="section-header">
+          <h2>Sessiya Simulyatori</h2>
+          <p>Real test imtihoniga tayyorlaning va xatolaringizni tahlil qiling</p>
+        </div>
+
+        <div class="exam-card primary-exam">
+          <div class="exam-icon">📝</div>
+          <h3>Imtihon Bilet (20 ta savol)</h3>
+          <p>Barcha 15 ta mavzu va oraliq nazorat bazasidan tasodifiy 20 ta savol. Taymer: <strong>20 daqiqa</strong>.</p>
+          <button id="start-exam-20-btn" class="btn-primary btn-block">Imtihonni boshlash</button>
+        </div>
+
+        <div class="exam-card">
+          <div class="exam-icon">⚡</div>
+          <h3>Tezkor Mashq (10 ta savol)</h3>
+          <p>Bo'sh vaqtda 5 daqiqa ichida tezkor takrorlash uchun 10 ta aralash test.</p>
+          <button id="start-exam-10-btn" class="btn-secondary-lg btn-block">Tezkor boshlash</button>
+        </div>
+
+        <div class="exam-card weak-card">
+          <div class="exam-row">
+            <div>
+              <h3>🔁 Xatolar Daftari</h3>
+              <p id="weak-count-text">Hozircha xato savollar yo'q — ajoyib!</p>
+            </div>
+            <span class="weak-badge" id="weak-badge">0</span>
+          </div>
+          <button id="start-weak-btn" class="btn-danger-lg btn-block" disabled>Xatolarni qayta ishlash</button>
+        </div>
+      </section>
+
+      <!-- 3. VISUAL GUIDE VIEW -->
+      <section id="view-guide" class="view">
+        <div class="section-header">
+          <h2>Vizual Qo'llanma</h2>
+          <p>Imtihondan oldin tez ko'z yugurtirish uchun qoidalar va chizmalar</p>
+        </div>
+        <div class="search-box">
+          <input type="text" id="guide-search" placeholder="Mavzu qidirish (masalan: matritsa, gauss, silvestr)..." />
+        </div>
+        <div id="guide-list" class="guide-list"></div>
+      </section>
+
+      <!-- 4. PROFILE & STATS VIEW -->
+      <section id="view-profile" class="view">
+        <div class="profile-hero">
+          <div class="avatar">∑</div>
+          <h2>Talaba Profili</h2>
+          <p class="subtitle">Amaliy matematika — Sessiya tayyorgarligi</p>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-val" id="prof-xp">0</div>
+            <div class="stat-lbl">Jami XP</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="prof-streak">1</div>
+            <div class="stat-lbl">Streak (kun)</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="prof-done">0/15</div>
+            <div class="stat-lbl">Yakunlangan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="prof-accuracy">100%</div>
+            <div class="stat-lbl">Aniqlik</div>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h3>Sozlamalar</h3>
+          <div class="setting-row">
+            <span>Ilova ko'rinishi</span>
+            <select id="theme-select" class="theme-select">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </div>
+          <div class="setting-row">
+            <span>Jonlarni to'ldirish</span>
+            <button id="refill-hearts-btn" class="btn-secondary-sm">❤️ 5 ta qilish</button>
+          </div>
+          <div class="setting-row">
+            <span>Jarayonni tozalash</span>
+            <button id="reset-progress-btn" class="btn-danger-sm">Qayta boshlash</button>
+          </div>
+        </div>
+
+        <div class="pwa-card" id="pwa-install-card">
+          <h3>Telefonga o'rnatish (PWA)</h3>
+          <p>Ilovani asosiy ekranga qo'shsangiz, internetsiz ham tez va qulay ishlaydi.</p>
+          <button id="install-pwa-btn" class="btn-primary hidden">Ilovani o'rnatish</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar (4 tabs, mobile-first) -->
+    <nav class="bottom-nav" id="bottom-nav">
+      <button class="nav-item active" data-target="learn">
+        <span class="nav-icon">🗺️</span>
+        <span class="nav-label">Darslar</span>
+      </button>
+      <button class="nav-item" data-target="exam">
+        <span class="nav-icon">📝</span>
+        <span class="nav-label">Sessiya</span>
+      </button>
+      <button class="nav-item" data-target="guide">
+        <span class="nav-icon">👁️</span>
+        <span class="nav-label">Vizual</span>
+      </button>
+      <button class="nav-item" data-target="profile">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Natija</span>
+      </button>
+    </nav>
+
+    <!-- Fullscreen Lesson / Quiz / Exam Modal -->
+    <div id="lesson-modal" class="modal hidden" role="dialog" aria-modal="true">
+      <div class="modal-topbar">
+        <button id="close-lesson-btn" class="icon-btn" aria-label="Yopish">✕</button>
+        <div class="lesson-progress-bar">
+          <div class="lesson-progress-fill" id="lesson-progress-fill"></div>
+        </div>
+        <div class="lesson-timer hidden" id="lesson-timer">20:00</div>
+        <div class="lesson-hearts" id="lesson-hearts-wrap">❤️ <span id="lesson-hearts-count">5</span></div>
+      </div>
+
+      <div class="lesson-body" id="lesson-body"></div>
+
+      <div class="lesson-footer" id="lesson-footer">
+        <div id="feedback-banner" class="feedback-banner hidden">
+          <div class="feedback-text">
+            <strong id="feedback-title"></strong>
+            <p id="feedback-desc"></p>
+          </div>
+        </div>
+        <button id="lesson-action-btn" class="btn-primary btn-block">Tekshirish</button>
+      </div>
+    </div>
+
+    <!-- Out of Hearts Modal -->
+    <div id="hearts-modal" class="dialog-backdrop hidden">
+      <div class="dialog-card">
+        <div class="dialog-emoji">💔</div>
+        <h3>Jonlaringiz tugadi!</h3>
+        <p>Xatolarni «Sessiya → Xatolar Daftari» bo'limida ko'rib chiqing yoki jonlarni qayta to'ldirib davom ettiring.</p>
+        <button id="hearts-refill-confirm" class="btn-primary btn-block">Jonlarni to'ldirish (5 ❤️)</button>
+        <button id="hearts-close-btn" class="btn-ghost btn-block">Keyinroq</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
